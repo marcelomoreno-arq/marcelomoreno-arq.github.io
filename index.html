@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marcelo J. Moreno | Arquitecto & Especialista BIM</title>
+  <meta name="description" content="Portfolio de Arquitectura, Modelado BIM (Revit Arquitectura, Estructura, MEP) y Dirección de Obra Pública de Marcelo J. Moreno." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              dark: '#0f172a',
+              slate: '#334155',
+              accent: '#1e40af',
+              light: '#f8fafc'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .project-card:hover .project-img { transform: scale(1.03); }
+    .modal-backdrop { backdrop-filter: blur(4px); }
+  </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-blue-900 selection:text-white">
+
+  <!-- NAVEGACIÓN -->
+  <header class="fixed top-0 w-full bg-white/90 backdrop-blur-md border-b border-slate-200 z-40">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#inicio" class="font-bold tracking-tight text-slate-900 text-lg">
+        MARCELO MORENO <span class="text-xs font-normal text-slate-500 uppercase tracking-widest ml-1 hidden sm:inline">| Arquitectura & BIM</span>
+      </a>
+      <nav class="flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#proyectos" class="hover:text-blue-800 transition">Proyectos</a>
+        <a href="#perfil" class="hover:text-blue-800 transition">Perfil & BIM</a>
+        <a href="#experiencia" class="hover:text-blue-800 transition">Experiencia</a>
+        <a href="#contacto" class="px-4 py-2 bg-slate-900 text-white rounded hover:bg-blue-900 transition">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / PORTADA -->
+  <section id="inicio" class="pt-32 pb-20 md:pt-40 md:pb-28 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-8 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold tracking-wide uppercase">
+          Arquitecto (UBA - FADU) • Especialista BIM & Obra Pública
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+          Modelado BIM multidisciplinario, documentación técnica y gestión de obra.
+        </h1>
+        <p class="text-lg text-slate-600 leading-relaxed max-w-2xl">
+          Desarrollo proyectos bajo metodología <strong>BIM (Revit Arquitectura, Estructura y MEP)</strong> bajo estándares ISO 19650, cómputos métricos automatizados y supervisión técnica en espacio público (+40.000 m² ejecutados en CABA).
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#proyectos" class="px-6 py-3 bg-slate-900 text-white text-sm font-medium rounded hover:bg-blue-900 transition">
+            Ver Portfolio (9 Proyectos)
+          </a>
+          <a href="https://www.linkedin.com/in/marcelo-arq/" target="_blank" rel="noopener" class="px-6 py-3 bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded hover:border-slate-900 transition flex items-center gap-2">
+            <span>Perfil de LinkedIn</span>
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="md:col-span-4 flex justify-center md:justify-end">
+        <div class="w-64 h-64 md:w-72 md:h-72 rounded-2xl overflow-hidden border-4 border-white shadow-lg bg-slate-200 relative">
+          <img src="img/perfil.jpg" alt="Marcelo J. Moreno" class="w-full h-full object-cover"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="hidden w-full h-full bg-slate-800 text-white flex-col items-center justify-center p-6 text-center">
+            <span class="text-3xl font-bold tracking-wider">MJM</span>
+            <span class="text-xs text-slate-300 mt-2 uppercase tracking-widest">Arquitecto • BIM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS CON FILTROS -->
+  <section id="proyectos" class="py-20 max-w-6xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+      <div>
+        <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Proyectos Seleccionados</h2>
+        <p class="text-slate-600 mt-2">Hacé clic en cualquier proyecto para ver el detalle técnico, alcance y entregables.</p>
+      </div>
+      <!-- Botones de Filtro -->
+      <div class="flex flex-wrap gap-2" id="filter-buttons">
+        <button data-filter="all" class="filter-btn active px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded bg-slate-900 text-white transition">Todos (9)</button>
+        <button data-filter="bim" class="filter-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Modelado BIM & Revit</button>
+        <button data-filter="obra" class="filter-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Obra Pública & Dirección</button>
+        <button data-filter="diseno" class="filter-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Diseño & Visualización</button>
+      </div>
+    </div>
+
+    <!-- GRILLA DE PROYECTOS -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+      <!-- Se renderiza dinámicamente desde el array JS -->
+    </div>
+  </section>
+
+  <!-- PERFIL TÉCNICO & SOFTWARE -->
+  <section id="perfil" class="py-20 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-12 gap-12">
+        <div class="md:col-span-5 space-y-4">
+          <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Enfoque & Competencias</h2>
+          <p class="text-slate-600 leading-relaxed">
+            Combino experiencia real en obra pública y dirección técnica con flujos de trabajo digitales en entorno BIM. Mi objetivo es optimizar la coordinación interdisciplinaria, reducir interferencias y automatizar el cómputo de materiales desde el modelo 3D.
+          </p>
+          <div class="pt-4 space-y-3">
+            <div class="p-4 bg-white rounded border border-slate-200">
+              <h3 class="font-semibold text-slate-900 text-sm">Seguridad e Higiene / Simulaciones</h3>
+              <p class="text-xs text-slate-600 mt-1">Planos de evacuación, simulación dinámica de incendios (FDS con CYPE) y flujo peatonal (Pathfinder).</p>
+            </div>
+            <div class="p-4 bg-white rounded border border-slate-200">
+              <h3 class="font-semibold text-slate-900 text-sm">Estándares Internacionales</h3>
+              <p class="text-xs text-slate-600 mt-1">Organización de proyectos bajo ISO 19650 y documentación DD en sistema métrico e imperial.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 grid sm:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-lg border border-slate-200">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-800 mb-4">Herramientas BIM & CAD</h3>
+            <ul class="space-y-3 text-sm text-slate-700">
+              <li class="flex justify-between"><span>Autodesk Revit (Arq / Est / MEP)</span><span class="font-semibold text-slate-900">Avanzado</span></li>
+              <li class="flex justify-between"><span>AutoCAD 2D / 3D</span><span class="font-semibold text-slate-900">Avanzado</span></li>
+              <li class="flex justify-between"><span>Nube de Puntos (RCP)</span><span class="font-semibold text-slate-900">Intermedio</span></li>
+              <li class="flex justify-between"><span>Cómputos y Presupuestos</span><span class="font-semibold text-slate-900">Avanzado</span></li>
+            </ul>
+          </div>
+
+          <div class="bg-white p-6 rounded-lg border border-slate-200">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-800 mb-4">Visualización & Simulación</h3>
+            <ul class="space-y-3 text-sm text-slate-700">
+              <li class="flex justify-between"><span>SketchUp + Layout</span><span class="font-semibold text-slate-900">Avanzado</span></li>
+              <li class="flex justify-between"><span>Twinmotion / V-Ray</span><span class="font-semibold text-slate-900">Intermedio</span></li>
+              <li class="flex justify-between"><span>Adobe Photoshop</span><span class="font-semibold text-slate-900">Intermedio</span></li>
+              <li class="flex justify-between"><span>CYPE FDS / Pathfinder</span><span class="font-semibold text-slate-900">Especializado</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA Y FORMACIÓN -->
+  <section id="experiencia" class="py-20 max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-12">
+      <!-- Experiencia -->
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900 mb-8 pb-2 border-b border-slate-200">Experiencia Profesional</h2>
+        <div class="space-y-8">
+          <div class="relative pl-6 border-l-2 border-blue-800">
+            <span class="text-xs font-semibold text-blue-800 uppercase">Actualidad</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Inspector de Obras Prioritarias / Director de Obra</h3>
+            <p class="text-sm font-medium text-slate-500">Ministerio de Espacio Público e Higiene Urbana (GCBA)</p>
+            <ul class="mt-3 text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+              <li>Más de 40.000 m² supervisados en vías peatonales, plazas y parques de CABA.</li>
+              <li>Dirección y certificación de obras en Hospital Rocca, Palacio de Aguas, Monumento Plus Ultra y Plazoleta León Fontova.</li>
+              <li>Control de pliegos técnicos, nivelación, replanteo y coordinación con empresas contratistas.</li>
+            </ul>
+          </div>
+
+          <div class="relative pl-6 border-l-2 border-slate-300">
+            <span class="text-xs font-semibold text-slate-500 uppercase">Freelance / Independiente</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Modelador BIM & Consultor de Evacuación</h3>
+            <p class="text-sm font-medium text-slate-500">Proyectos Residenciales, Comerciales y Seguridad</p>
+            <ul class="mt-3 text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+              <li>Transición de documentación CAD 2D a modelos BIM paramétricos en Revit.</li>
+              <li>Confección de planos de evacuación y simulaciones de incendios (CYPE FDS) y evacuación (Pathfinder).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formación -->
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900 mb-8 pb-2 border-b border-slate-200">Educación & Certificaciones</h2>
+        <div class="space-y-6">
+          <div class="p-5 bg-slate-50 rounded-lg border border-slate-200">
+            <div class="flex justify-between items-start">
+              <h3 class="font-bold text-slate-900">Arquitecto</h3>
+              <span class="text-xs font-semibold px-2 py-1 bg-white border border-slate-200 rounded">2014 – 2023</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-1">Universidad de Buenos Aires (FADU - UBA)</p>
+          </div>
+
+          <div class="p-5 bg-slate-50 rounded-lg border border-slate-200">
+            <div class="flex justify-between items-start">
+              <h3 class="font-bold text-slate-900">Modelador BIM (Revit Arq / Est / MEP)</h3>
+              <span class="text-xs font-semibold px-2 py-1 bg-white border border-slate-200 rounded">2026</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-1">Vera Quinta Asociados – Autodesk Authorized Training Center</p>
+          </div>
+
+          <div class="p-5 bg-slate-50 rounded-lg border border-slate-200">
+            <div class="flex justify-between items-start">
+              <h3 class="font-bold text-slate-900">Experto Universitario en Cómputos y Presupuestos</h3>
+              <span class="text-xs font-semibold px-2 py-1 bg-white border border-slate-200 rounded">2024</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-1">Universidad Tecnológica Nacional (UTN)</p>
+          </div>
+
+          <div class="p-5 bg-slate-50 rounded-lg border border-slate-200">
+            <div class="flex justify-between items-start">
+              <h3 class="font-bold text-slate-900">Diplomado Internacional en Eficiencia Energética</h3>
+              <span class="text-xs font-semibold px-2 py-1 bg-white border border-slate-200 rounded">2022</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-1">UNAM / EBP Schweiz AG / Equipo CEELA</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <footer id="contacto" class="bg-slate-900 text-white py-16">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight">¿Trabajamos juntos?</h2>
+        <p class="text-slate-400 mt-2 text-sm max-w-md">
+          Disponible para proyectos de modelado BIM remoto, documentación ejecutiva en Revit y dirección/coordinación técnica de obra.
+        </p>
+      </div>
+      <div class="space-y-3 text-sm">
+        <a href="mailto:arq.marcelo.moreno@gmail.com" class="flex items-center gap-3 text-slate-200 hover:text-white transition">
+          <span class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center">✉️</span>
+          <span>arq.marcelo.moreno@gmail.com</span>
+        </a>
+        <a href="https://wa.me/5491168394811" target="_blank" rel="noopener" class="flex items-center gap-3 text-slate-200 hover:text-white transition">
+          <span class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center">📱</span>
+          <span>+54 9 11 6839-4811</span>
+        </a>
+        <a href="https://www.linkedin.com/in/marcelo-arq/" target="_blank" rel="noopener" class="flex items-center gap-3 text-slate-200 hover:text-white transition">
+          <span class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center">🔗</span>
+          <span>linkedin.com/in/marcelo-arq</span>
+        </a>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-6 mt-12 pt-8 border-t border-slate-800 text-xs text-slate-500 flex justify-between">
+      <span>© 2026 Marcelo J. Moreno — Arquitectura & BIM</span>
+      <span>Buenos Aires, Argentina</span>
+    </div>
+  </footer>
+
+  <!-- MODAL DETALLE DE PROYECTO -->
+  <div id="project-modal" class="fixed inset-0 bg-slate-900/75 modal-backdrop hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="relative">
+        <img id="modal-img" src="" alt="" class="w-full h-72 object-cover bg-slate-100"
+             onerror="this.style.display='none';">
+        <button id="close-modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/80 text-white flex items-center justify-center hover:bg-slate-900 transition">✕</button>
+      </div>
+      <div class="p-6 md:p-8 space-y-5">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-800">
+          <span id="modal-category"></span>
+          <span>•</span>
+          <span id="modal-year"></span>
+          <span>•</span>
+          <span id="modal-location"></span>
+        </div>
+        <h3 id="modal-title" class="text-2xl font-bold text-slate-900"></h3>
+        <p id="modal-desc" class="text-slate-600 leading-relaxed text-sm"></p>
+        
+        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">Alcance Técnico & Entregables</h4>
+          <ul id="modal-deliverables" class="text-sm text-slate-700 space-y-1.5 list-disc list-inside"></ul>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-2" id="modal-tags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATOS DE LOS PROYECTOS -->
+  <script>
+    const projects = [
+      {
+        id: 1,
+        title: "Casa BP — Documentación DD Imperial",
+        category: "bim",
+        categoryLabel: "Modelado BIM • Residencial",
+        year: "2025",
+        location: "Buenos Aires, Argentina",
+        image: "img/casa-bp.jpg",
+        software: ["Revit Arquitectura", "Documentación DD", "Sistema Imperial"],
+        summary: "Transición de referencia 2D a modelo BIM paramétrico completo con generación de templates, sheets y documentación ejecutiva en medidas imperiales.",
+        deliverables: [
+          "Modelado arquitectónico integral y adaptación normativa e implantación.",
+          "Extracción directa de plantas de sitio, elevaciones (1/4\" = 1'-0\"), cortes y axonométricas.",
+          "Call-outs constructivos detallados de núcleos húmedos (baños y cocina) con etiquetado de terminaciones."
+        ]
+      },
+      {
+        id: 2,
+        title: "Vivienda Multifamiliar Estudio — BIM ISO 19650",
+        category: "bim",
+        categoryLabel: "BIM Arquitectura & MEP",
+        year: "2026",
+        location: "Ecuador (Remoto)",
+        image: "img/vivienda-estudio.jpg",
+        software: ["Revit Arquitectura", "Revit MEP", "ISO 19650"],
+        summary: "Desarrollo coordinado de arquitectura e instalaciones (hidrosanitaria y eléctrica) organizado bajo estándares ISO 19650 y tablas de planificación de costos.",
+        deliverables: [
+          "Estructura de carpetas, parámetros de identidad y filtros gráficos por disciplina.",
+          "Modelado MEP de agua fría, caliente, desagües cloacales/pluviales y ruteo eléctrico.",
+          "Planillas automatizadas de aberturas con dimensiones, fabricantes y cómputo presupuestario."
+        ]
+      },
+      {
+        id: 3,
+        title: "Nave Industrial y Acceso de Camiones — Estructura",
+        category: "bim",
+        categoryLabel: "BIM Estructural & Armaduras",
+        year: "2026",
+        location: "Buenos Aires, Argentina",
+        image: "img/estructura-industrial.jpg",
+        software: ["Revit Structure", "AutoCAD", "Cómputo Métrico"],
+        summary: "Modelado estructural 3D de hormigón armado a partir de planos CAD 2D, incluyendo detallado de armaduras y cómputos de obra.",
+        deliverables: [
+          "Modelado de pilotes, zapatas, vigas y columnas con refuerzos de acero (10M / 13M).",
+          "Secciones constructivas detalladas orientadas a ejecución en obra.",
+          "Tablas automatizadas de volúmenes de hormigón (m³) y longitudes de corte para pedidos de material."
+        ]
+      },
+      {
+        id: 4,
+        title: "Edificio Terrada — Vivienda Multifamiliar",
+        category: "bim",
+        categoryLabel: "BIM Arquitectura & Estructura",
+        year: "2025",
+        location: "Buenos Aires, Argentina",
+        image: "img/edificio-terrada.jpg",
+        software: ["Revit", "AutoCAD"],
+        summary: "Conversión de documentación CAD tradicional de edificio plurifamiliar de 11 niveles hacia un modelo BIM paramétrico coordinado.",
+        deliverables: [
+          "Estructuración geométrica e integración de elementos portantes.",
+          "Axonométricas explotadas por niveles (PB, planta tipo y terraza).",
+          "Generación de vistas, cortes longitudinales/transversales y cotejo de niveles."
+        ]
+      },
+      {
+        id: 5,
+        title: "Hospital de Rehabilitación Rocca",
+        category: "obra",
+        categoryLabel: "Obra Pública • Dirección de Obra",
+        year: "2025",
+        location: "Monte Castro, CABA",
+        image: "img/hospital-rocca.jpg",
+        software: ["Dirección de Obra", "MEPHU - GCBA", "Accesibilidad"],
+        summary: "Reacondicionamiento integral del patio interno para accesibilidad en sillas de ruedas, pasarelas conectoras, platea de juegos y cancha de básquet.",
+        deliverables: [
+          "Control topográfico de niveles, pendientes y desmonte.",
+          "Coordinación con arbolado urbano y resolución de interferencias con raíces y pluviales.",
+          "Supervisión de hormigonado peinado y modulación de paños junto a empresa contratista."
+        ]
+      },
+      {
+        id: 6,
+        title: "Paseo Monumento al Plus Ultra (+1.400 m²)",
+        category: "obra",
+        categoryLabel: "Obra Pública • Espacio Urbano",
+        year: "2026",
+        location: "Palermo, CABA",
+        image: "img/plus-ultra.jpg",
+        software: ["Dirección de Obra", "MEPHU - GCBA"],
+        summary: "Recuperación estructural y nivelación de paseo peatonal afectado por asentamientos diferenciales de hasta 30 cm.",
+        deliverables: [
+          "Relevamiento altimétrico previo al desmonte y programación de bombeo de hormigón.",
+          "Verificación de mallas estructurales, pliegos técnicos y protocolos de seguridad.",
+          "Reconstrucción integral de solados y terminaciones perimetrales."
+        ]
+      },
+      {
+        id: 7,
+        title: "Veredas Palacio de Aguas y Cruces Peatonales",
+        category: "obra",
+        categoryLabel: "Obra Pública • Vías Peatonales",
+        year: "2026",
+        location: "CABA",
+        image: "img/palacio-aguas.jpg",
+        software: ["Inspección Técnica", "MEPHU - GCBA"],
+        summary: "Renovación de veredas perimetrales sobre calle Riobamba y ejecución de vados peatonales en boulevard de avenida bajo alto tránsito.",
+        deliverables: [
+          "Logística de seguridad peatonal en zonas de alto flujo.",
+          "Readecuación de planteras, nivelación y recambio de baldosas a formato reglamentario.",
+          "Certificación de avance de obra y control de accesibilidad en vados."
+        ]
+      },
+      {
+        id: 8,
+        title: "Plazoleta León Fontova",
+        category: "obra",
+        categoryLabel: "Obra Pública • Espacio Público",
+        year: "2026",
+        location: "CABA",
+        image: "img/plazoleta-fontova.jpg",
+        software: ["Dirección de Obra", "Hormigón Peinado"],
+        summary: "Demolición de solados deteriorados y ejecución de nueva plaza seca con hormigón peinado rojo y modulación de circulaciones.",
+        deliverables: [
+          "Control de dosificación y coloración en amasado de hormigón peinado.",
+          "Replanteo de juntas de dilatación, planteras y equipamiento urbano.",
+          "Resolución de conflictos técnicos en sitio y seguimiento de pliego."
+        ]
+      },
+      {
+        id: 9,
+        title: "Mobiliario Paramétrico, Nube de Puntos & Render",
+        category: "diseno",
+        categoryLabel: "Familias BIM & Visualización",
+        year: "2016 – 2025",
+        location: "Buenos Aires, Argentina",
+        image: "img/mobiliario-cocina.jpg",
+        software: ["Revit Familias", "Nube de Puntos RCP", "SketchUp / V-Ray"],
+        summary: "Desarrollo de familias paramétricas de mobiliario de cocina con despiece, modelado sobre nube de puntos (RCP) y visualización arquitectónica.",
+        deliverables: [
+          "Despiece constructivo de isla de cocina en melamina 18mm y mesada granítica.",
+          "Levantamiento BIM de pendientes y niveles desde escaneo láser (RCP).",
+          "Modelado 3D y renderizado fotorrealista para proyectos residenciales."
+        ]
+      }
+    ];
+
+    const grid = document.getElementById('projects-grid');
+    const modal = document.getElementById('project-modal');
+
+    function renderProjects(filter = 'all') {
+      grid.innerHTML = '';
+      const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+      
+      filtered.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'project-card group bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-xl transition cursor-pointer flex flex-col';
+        card.onclick = () => openModal(p);
+        
+        card.innerHTML = `
+          <div class="h-52 bg-slate-100 overflow-hidden relative border-b border-slate-100">
+            <img src="${p.image}" alt="${p.title}" class="project-img w-full h-full object-cover transition duration-500"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="hidden w-full h-full bg-gradient-to-br from-slate-800 to-slate-900 text-white p-6 flex-col justify-between">
+              <span class="text-xs uppercase tracking-widest text-blue-300 font-semibold">${p.categoryLabel}</span>
+              <span class="text-lg font-bold leading-snug">${p.title}</span>
+            </div>
+            <span class="absolute top-3 right-3 bg-white/95 backdrop-blur px-2.5 py-1 rounded text-xs font-semibold text-slate-800 shadow-sm">
+              ${p.year}
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <p class="text-xs font-semibold text-blue-800 uppercase tracking-wider">${p.categoryLabel}</p>
+              <h3 class="text-lg font-bold text-slate-900 mt-1 group-hover:text-blue-800 transition">${p.title}</h3>
+              <p class="text-sm text-slate-600 mt-2 line-clamp-3">${p.summary}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              ${p.software.map(s => `<span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-medium">${s}</span>`).join('')}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(p) {
+      const img = document.getElementById('modal-img');
+      img.style.display = 'block';
+      img.src = p.image;
+      document.getElementById('modal-category').textContent = p.categoryLabel;
+      document.getElementById('modal-year').textContent = p.year;
+      document.getElementById('modal-location').textContent = p.location;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-desc').textContent = p.summary;
+      
+      const list = document.getElementById('modal-deliverables');
+      list.innerHTML = p.deliverables.map(d => `<li>${d}</li>`).join('');
+      
+      const tags = document.getElementById('modal-tags');
+      tags.innerHTML = p.software.map(s => `<span class="px-3 py-1 bg-blue-50 text-blue-900 border border-blue-200 rounded-full text-xs font-semibold">${s}</span>`).join('');
+      
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    document.getElementById('close-modal').onclick = () => {
+      modal.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    };
+
+    modal.onclick = (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      }
+    };
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-slate-900', 'text-white');
+          b.classList.add('bg-slate-100', 'text-slate-700');
+        });
+        btn.classList.add('bg-slate-900', 'text-white');
+        btn.classList.remove('bg-slate-100', 'text-slate-700');
+        renderProjects(btn.dataset.filter);
+      };
+    });
+
+    renderProjects();
+  </script>
+</body>
+</html>
