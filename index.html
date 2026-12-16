@@ -13,22 +13,17 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            brand: {
-              dark: '#0f172a',
-              slate: '#334155',
-              accent: '#1e40af',
-              light: '#f8fafc'
-            }
-          }
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
         }
       }
     }
   </script>
   <style>
     .project-card:hover .project-img { transform: scale(1.03); }
-    .modal-backdrop { backdrop-filter: blur(4px); }
+    .modal-backdrop { backdrop-filter: blur(5px); }
+    /* Ocultar barra de scroll en miniaturas manteniendo el deslizamiento */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-white text-slate-800 font-sans antialiased selection:bg-blue-900 selection:text-white">
@@ -89,9 +84,8 @@
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
       <div>
         <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Proyectos Seleccionados</h2>
-        <p class="text-slate-600 mt-2">Hacé clic en cualquier proyecto para ver el detalle técnico, alcance y entregables.</p>
+        <p class="text-slate-600 mt-2">Hacé clic en cualquier portada para abrir la galería completa con planos, cortes y fotos de obra.</p>
       </div>
-      <!-- Botones de Filtro -->
       <div class="flex flex-wrap gap-2" id="filter-buttons">
         <button data-filter="all" class="filter-btn active px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded bg-slate-900 text-white transition">Todos (9)</button>
         <button data-filter="bim" class="filter-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Modelado BIM & Revit</button>
@@ -100,10 +94,7 @@
       </div>
     </div>
 
-    <!-- GRILLA DE PROYECTOS -->
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
-      <!-- Se renderiza dinámicamente desde el array JS -->
-    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid"></div>
   </section>
 
   <!-- PERFIL TÉCNICO & SOFTWARE -->
@@ -155,7 +146,6 @@
   <!-- EXPERIENCIA Y FORMACIÓN -->
   <section id="experiencia" class="py-20 max-w-6xl mx-auto px-6">
     <div class="grid md:grid-cols-2 gap-12">
-      <!-- Experiencia -->
       <div>
         <h2 class="text-2xl font-bold text-slate-900 mb-8 pb-2 border-b border-slate-200">Experiencia Profesional</h2>
         <div class="space-y-8">
@@ -182,7 +172,6 @@
         </div>
       </div>
 
-      <!-- Formación -->
       <div>
         <h2 class="text-2xl font-bold text-slate-900 mb-8 pb-2 border-b border-slate-200">Educación & Certificaciones</h2>
         <div class="space-y-6">
@@ -252,14 +241,48 @@
     </div>
   </footer>
 
-  <!-- MODAL DETALLE DE PROYECTO -->
-  <div id="project-modal" class="fixed inset-0 bg-slate-900/75 modal-backdrop hidden z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="relative">
-        <img id="modal-img" src="" alt="" class="w-full h-72 object-cover bg-slate-100"
-             onerror="this.style.display='none';">
-        <button id="close-modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/80 text-white flex items-center justify-center hover:bg-slate-900 transition">✕</button>
+  <!-- MODAL CON CARRUSEL DE IMÁGENES -->
+  <div id="project-modal" class="fixed inset-0 bg-slate-900/80 modal-backdrop hidden z-50 flex items-center justify-center p-3 md:p-6">
+    <div class="bg-white rounded-xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col">
+      
+      <!-- Visor Principal del Carrusel -->
+      <div class="relative bg-slate-950 select-none">
+        <div class="h-72 sm:h-96 md:h-[28rem] w-full flex items-center justify-center overflow-hidden">
+          <img id="modal-img" src="" alt="" class="max-h-full max-w-full object-contain transition-opacity duration-200"
+               onerror="this.style.display='none'; document.getElementById('modal-img-fallback').style.display='flex';">
+          <div id="modal-img-fallback" class="hidden w-full h-full flex-col items-center justify-center text-slate-400 p-6 text-center">
+            <span class="text-sm font-medium">Imagen pendiente de carga en carpeta img/</span>
+            <span id="modal-img-path" class="text-xs text-slate-500 mt-1 font-mono"></span>
+          </div>
+        </div>
+
+        <!-- Botón Cerrar -->
+        <button id="close-modal" title="Cerrar (Esc)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-900/80 text-white border border-white/20 flex items-center justify-center hover:bg-black transition z-10">✕</button>
+
+        <!-- Contador de diapositiva -->
+        <div id="slide-counter" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-medium border border-white/15">
+          1 / 1
+        </div>
+
+        <!-- Flechas Anterior / Siguiente -->
+        <button id="prev-slide" title="Anterior (←)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-black text-white border border-white/20 flex items-center justify-center text-xl transition">
+          ‹
+        </button>
+        <button id="next-slide" title="Siguiente (→)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-black text-white border border-white/20 flex items-center justify-center text-xl transition">
+          ›
+        </button>
+
+        <!-- Epígrafe de la lámina actual -->
+        <div class="bg-slate-900 text-slate-200 px-4 py-2.5 text-xs flex justify-between items-center border-t border-slate-800">
+          <span id="slide-caption" class="font-medium"></span>
+          <span class="text-slate-400 hidden sm:inline">Usá las flechas ← → para navegar</span>
+        </div>
       </div>
+
+      <!-- Tira de Miniaturas -->
+      <div id="modal-thumbnails" class="bg-slate-100 px-4 py-2.5 flex gap-2 overflow-x-auto no-scrollbar border-b border-slate-200"></div>
+
+      <!-- Información del Proyecto -->
       <div class="p-6 md:p-8 space-y-5">
         <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-800">
           <span id="modal-category"></span>
@@ -276,12 +299,12 @@
           <ul id="modal-deliverables" class="text-sm text-slate-700 space-y-1.5 list-disc list-inside"></ul>
         </div>
 
-        <div class="flex flex-wrap gap-2 pt-2" id="modal-tags"></div>
+        <div class="flex flex-wrap gap-2 pt-1" id="modal-tags"></div>
       </div>
     </div>
   </div>
 
-  <!-- DATOS DE LOS PROYECTOS -->
+  <!-- DATOS DE LOS PROYECTOS Y LÓGICA DEL CARRUSEL -->
   <script>
     const projects = [
       {
@@ -291,7 +314,14 @@
         categoryLabel: "Modelado BIM • Residencial",
         year: "2025",
         location: "Buenos Aires, Argentina",
-        image: "img/casa-bp.jpg",
+        images: [
+          { src: "img/casa-bp.jpg", caption: "Portada — Vista exterior del proyecto" },
+          { src: "img/casa-bp-planta.jpg", caption: "Planta de sitio y Planta Baja (Documentación DD Imperial)" },
+          { src: "img/casa-bp-detalles.jpg", caption: "Call-outs constructivos — Baños y cocina con etiquetado" },
+          { src: "img/casa-bp-vistas.jpg", caption: "Elevaciones Norte y Sur (Escala 1/4\" = 1'-0\")" },
+          { src: "img/casa-bp-cortes.jpg", caption: "Secciones longitudinales y transversales desde modelo BIM" },
+          { src: "img/casa-bp-axo.jpg", caption: "Axonométricas exterior y corte fugado interior" }
+        ],
         software: ["Revit Arquitectura", "Documentación DD", "Sistema Imperial"],
         summary: "Transición de referencia 2D a modelo BIM paramétrico completo con generación de templates, sheets y documentación ejecutiva en medidas imperiales.",
         deliverables: [
@@ -307,7 +337,16 @@
         categoryLabel: "BIM Arquitectura & MEP",
         year: "2026",
         location: "Ecuador (Remoto)",
-        image: "img/vivienda-estudio.jpg",
+        images: [
+          { src: "img/vivienda-estudio.jpg", caption: "Portada — Visualización exterior del edificio" },
+          { src: "img/vivienda-estudio-axo.jpg", caption: "Axonométrica y vista frontal en Revit" },
+          { src: "img/vivienda-estudio-planta.jpg", caption: "Planta Baja y sección general acotada" },
+          { src: "img/vivienda-estudio-aberturas.jpg", caption: "Detallado de carpinterías y tabla de costos automatizada" },
+          { src: "img/vivienda-estudio-iso.jpg", caption: "Organización de proyecto bajo estándar ISO 19650" },
+          { src: "img/vivienda-estudio-mep.jpg", caption: "Axonométrica de sistemas MEP con filtros gráficos" },
+          { src: "img/vivienda-estudio-sanitaria.jpg", caption: "Instalación hidrosanitaria 3D y planta de núcleos" },
+          { src: "img/vivienda-estudio-electrica.jpg", caption: "Plano eléctrico y esquema de ruteo de canalizaciones" }
+        ],
         software: ["Revit Arquitectura", "Revit MEP", "ISO 19650"],
         summary: "Desarrollo coordinado de arquitectura e instalaciones (hidrosanitaria y eléctrica) organizado bajo estándares ISO 19650 y tablas de planificación de costos.",
         deliverables: [
@@ -323,7 +362,11 @@
         categoryLabel: "BIM Estructural & Armaduras",
         year: "2026",
         location: "Buenos Aires, Argentina",
-        image: "img/estructura-industrial.jpg",
+        images: [
+          { src: "img/estructura-industrial.jpg", caption: "Portada — Vista general del complejo industrial" },
+          { src: "img/estructura-industrial-3d.jpg", caption: "Modelo estructural 3D (pilotes, vigas, losas) y cómputo métrico" },
+          { src: "img/estructura-industrial-armaduras.jpg", caption: "Detallado de armaduras (10M / 13M) en zapatas, columnas y vigas" }
+        ],
         software: ["Revit Structure", "AutoCAD", "Cómputo Métrico"],
         summary: "Modelado estructural 3D de hormigón armado a partir de planos CAD 2D, incluyendo detallado de armaduras y cómputos de obra.",
         deliverables: [
@@ -339,7 +382,12 @@
         categoryLabel: "BIM Arquitectura & Estructura",
         year: "2025",
         location: "Buenos Aires, Argentina",
-        image: "img/edificio-terrada.jpg",
+        images: [
+          { src: "img/edificio-terrada.jpg", caption: "Portada — Fachada edificio multifamiliar" },
+          { src: "img/edificio-terrada-despiece.jpg", caption: "Axonométrica explotada por niveles (PB, Planta Tipo y Terraza)" },
+          { src: "img/edificio-terrada-vistas.jpg", caption: "Vistas frente y contrafrente en Revit" },
+          { src: "img/edificio-terrada-cortes.jpg", caption: "Secciones A-A' y B-B' — Núcleo vertical y cotejo de niveles" }
+        ],
         software: ["Revit", "AutoCAD"],
         summary: "Conversión de documentación CAD tradicional de edificio plurifamiliar de 11 niveles hacia un modelo BIM paramétrico coordinado.",
         deliverables: [
@@ -355,7 +403,13 @@
         categoryLabel: "Obra Pública • Dirección de Obra",
         year: "2025",
         location: "Monte Castro, CABA",
-        image: "img/hospital-rocca.jpg",
+        images: [
+          { src: "img/hospital-rocca.jpg", caption: "Portada — Patio interno finalizado y accesible" },
+          { src: "img/hospital-rocca-juegos.jpg", caption: "Desmonte, nivelación topográfica y platea área de juegos" },
+          { src: "img/hospital-rocca-arbolado.jpg", caption: "Coordinación con raíces, pluviales y perfilado de veredas" },
+          { src: "img/hospital-rocca-cancha.jpg", caption: "Playón principal y cancha de básquet en silla de ruedas" },
+          { src: "img/hospital-rocca-pasillos.jpg", caption: "Pasillos conectores — Modulación de hormigón peinado" }
+        ],
         software: ["Dirección de Obra", "MEPHU - GCBA", "Accesibilidad"],
         summary: "Reacondicionamiento integral del patio interno para accesibilidad en sillas de ruedas, pasarelas conectoras, platea de juegos y cancha de básquet.",
         deliverables: [
@@ -371,7 +425,13 @@
         categoryLabel: "Obra Pública • Espacio Urbano",
         year: "2026",
         location: "Palermo, CABA",
-        image: "img/plus-ultra.jpg",
+        images: [
+          { src: "img/plus-ultra.jpg", caption: "Portada — Paseo Monumento al Plus Ultra" },
+          { src: "img/plus-ultra-relevamiento.jpg", caption: "Relevamiento previo — Asentamiento diferencial de hasta 30 cm" },
+          { src: "img/plus-ultra-nivelacion.jpg", caption: "Medición de niveles, limpieza y preparación para bombeo" },
+          { src: "img/plus-ultra-mallas.jpg", caption: "Control de mallas estructurales y hormigón de base" },
+          { src: "img/plus-ultra-terminacion.jpg", caption: "Colocación de solados y terminación del frente" }
+        ],
         software: ["Dirección de Obra", "MEPHU - GCBA"],
         summary: "Recuperación estructural y nivelación de paseo peatonal afectado por asentamientos diferenciales de hasta 30 cm.",
         deliverables: [
@@ -387,7 +447,11 @@
         categoryLabel: "Obra Pública • Vías Peatonales",
         year: "2026",
         location: "CABA",
-        image: "img/palacio-aguas.jpg",
+        images: [
+          { src: "img/palacio-aguas.jpg", caption: "Portada — Entorno Palacio de Aguas Corrientes" },
+          { src: "img/palacio-aguas-obra.jpg", caption: "Ejecución sobre calle Riobamba — Ampliación de planteras y solado" },
+          { src: "img/cruce-peatonal.jpg", caption: "Cruce peatonal en boulevard — Vados reglamentarios y hormigón peinado" }
+        ],
         software: ["Inspección Técnica", "MEPHU - GCBA"],
         summary: "Renovación de veredas perimetrales sobre calle Riobamba y ejecución de vados peatonales en boulevard de avenida bajo alto tránsito.",
         deliverables: [
@@ -403,7 +467,11 @@
         categoryLabel: "Obra Pública • Espacio Público",
         year: "2026",
         location: "CABA",
-        image: "img/plazoleta-fontova.jpg",
+        images: [
+          { src: "img/plazoleta-fontova.jpg", caption: "Portada — Vista general Plazoleta León Fontova terminada" },
+          { src: "img/plazoleta-fontova-antes.jpg", caption: "Estado previo y vallado de seguridad peatonal" },
+          { src: "img/plazoleta-fontova-hormigon.jpg", caption: "Amasado y terminación de hormigón peinado rojo" }
+        ],
         software: ["Dirección de Obra", "Hormigón Peinado"],
         summary: "Demolición de solados deteriorados y ejecución de nueva plaza seca con hormigón peinado rojo y modulación de circulaciones.",
         deliverables: [
@@ -419,7 +487,12 @@
         categoryLabel: "Familias BIM & Visualización",
         year: "2016 – 2025",
         location: "Buenos Aires, Argentina",
-        image: "img/mobiliario-cocina.jpg",
+        images: [
+          { src: "img/mobiliario-cocina.jpg", caption: "Portada — Render mobiliario de cocina con isla" },
+          { src: "img/mobiliario-despiece.jpg", caption: "Despiece constructivo de isla y axonométrica en Revit" },
+          { src: "img/nube-puntos.jpg", caption: "Levantamiento BIM de rampa y niveles desde nube de puntos (RCP)" },
+          { src: "img/casa-campo.jpg", caption: "Casa de Campo — Modelado SketchUp, Layout y render V-Ray" }
+        ],
         software: ["Revit Familias", "Nube de Puntos RCP", "SketchUp / V-Ray"],
         summary: "Desarrollo de familias paramétricas de mobiliario de cocina con despiece, modelado sobre nube de puntos (RCP) y visualización arquitectónica.",
         deliverables: [
@@ -432,19 +505,23 @@
 
     const grid = document.getElementById('projects-grid');
     const modal = document.getElementById('project-modal');
+    let currentProject = null;
+    let currentSlide = 0;
 
     function renderProjects(filter = 'all') {
       grid.innerHTML = '';
       const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
       
       filtered.forEach(p => {
+        const coverImg = p.images[0].src;
+        const totalPhotos = p.images.length;
         const card = document.createElement('article');
         card.className = 'project-card group bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-xl transition cursor-pointer flex flex-col';
         card.onclick = () => openModal(p);
         
         card.innerHTML = `
           <div class="h-52 bg-slate-100 overflow-hidden relative border-b border-slate-100">
-            <img src="${p.image}" alt="${p.title}" class="project-img w-full h-full object-cover transition duration-500"
+            <img src="${coverImg}" alt="${p.title}" class="project-img w-full h-full object-cover transition duration-500"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="hidden w-full h-full bg-gradient-to-br from-slate-800 to-slate-900 text-white p-6 flex-col justify-between">
               <span class="text-xs uppercase tracking-widest text-blue-300 font-semibold">${p.categoryLabel}</span>
@@ -452,6 +529,9 @@
             </div>
             <span class="absolute top-3 right-3 bg-white/95 backdrop-blur px-2.5 py-1 rounded text-xs font-semibold text-slate-800 shadow-sm">
               ${p.year}
+            </span>
+            <span class="absolute bottom-3 right-3 bg-slate-900/85 backdrop-blur px-2.5 py-1 rounded text-xs font-medium text-white flex items-center gap-1">
+              📷 ${totalPhotos} láminas
             </span>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
@@ -469,10 +549,36 @@
       });
     }
 
-    function openModal(p) {
+    function updateSlide() {
+      if (!currentProject) return;
+      const slide = currentProject.images[currentSlide];
+      const total = currentProject.images.length;
       const img = document.getElementById('modal-img');
+      const fallback = document.getElementById('modal-img-fallback');
+
       img.style.display = 'block';
-      img.src = p.image;
+      fallback.style.display = 'none';
+      img.src = slide.src;
+      document.getElementById('modal-img-path').textContent = slide.src;
+      document.getElementById('slide-caption').textContent = slide.caption;
+      document.getElementById('slide-counter').textContent = `${currentSlide + 1} / ${total}`;
+
+      // Actualizar borde activo en miniaturas
+      document.querySelectorAll('.thumb-btn').forEach((btn, idx) => {
+        if (idx === currentSlide) {
+          btn.classList.add('ring-2', 'ring-blue-700', 'opacity-100');
+          btn.classList.remove('opacity-60');
+        } else {
+          btn.classList.remove('ring-2', 'ring-blue-700', 'opacity-100');
+          btn.classList.add('opacity-60');
+        }
+      });
+    }
+
+    function openModal(p) {
+      currentProject = p;
+      currentSlide = 0;
+
       document.getElementById('modal-category').textContent = p.categoryLabel;
       document.getElementById('modal-year').textContent = p.year;
       document.getElementById('modal-location').textContent = p.location;
@@ -484,23 +590,55 @@
       
       const tags = document.getElementById('modal-tags');
       tags.innerHTML = p.software.map(s => `<span class="px-3 py-1 bg-blue-50 text-blue-900 border border-blue-200 rounded-full text-xs font-semibold">${s}</span>`).join('');
-      
+
+      // Generar miniaturas del carrusel
+      const thumbs = document.getElementById('modal-thumbnails');
+      thumbs.innerHTML = p.images.map((item, idx) => `
+        <button type="button" onclick="goToSlide(${idx})" class="thumb-btn shrink-0 w-16 h-12 rounded overflow-hidden bg-slate-300 border border-slate-300 transition opacity-60 hover:opacity-100 flex items-center justify-center text-[10px] font-bold text-slate-600">
+          <img src="${item.src}" alt="Lámina ${idx + 1}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.textContent='#${idx + 1}';">
+        </button>
+      `).join('');
+
+      updateSlide();
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
 
-    document.getElementById('close-modal').onclick = () => {
+    function goToSlide(index) {
+      if (!currentProject) return;
+      const total = currentProject.images.length;
+      currentSlide = (index + total) % total;
+      updateSlide();
+    }
+
+    document.getElementById('prev-slide').onclick = (e) => {
+      e.stopPropagation();
+      goToSlide(currentSlide - 1);
+    };
+
+    document.getElementById('next-slide').onclick = (e) => {
+      e.stopPropagation();
+      goToSlide(currentSlide + 1);
+    };
+
+    function closeModal() {
       modal.classList.add('hidden');
       document.body.style.overflow = 'auto';
-    };
+      currentProject = null;
+    }
 
-    modal.onclick = (e) => {
-      if (e.target === modal) {
-        modal.classList.add('hidden');
-        document.body.style.overflow = 'auto';
-      }
-    };
+    document.getElementById('close-modal').onclick = closeModal;
+    modal.onclick = (e) => { if (e.target === modal) closeModal(); };
 
+    // Navegación con teclado (flechas y Escape)
+    document.addEventListener('keydown', (e) => {
+      if (!currentProject) return;
+      if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+      if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Filtros por categoría
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('.filter-btn').forEach(b => {
